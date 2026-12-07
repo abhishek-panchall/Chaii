@@ -569,7 +569,7 @@
 
           <div id="polaroid-0" class="hidden polaroid-card w-full -rotate-1">
             <div onclick="triggerSinglePhotoPicker(0)" class="relative w-full h-48 rounded-xl overflow-hidden bg-gradient-to-br from-pink-200 via-amber-100 to-rose-200 flex flex-col items-center justify-center cursor-pointer group">
-              <img id="photo-img-0" src="photo1.jpg" alt="My Chaiiii" class="w-full h-full object-cover" />
+              <img id="photo-img-0" src="photo1.jpg" data-base="photo1" data-try="0" onerror="tryNextPhotoExt(this)" alt="My Chaiiii" class="w-full h-full object-cover" />
               <div id="photo-art-0" class="hidden flex flex-col items-center justify-center p-4 text-center">
                 <span class="text-5xl mb-2">👑✨</span>
                 <span class="text-xs font-bold text-coral bg-white/90 px-3 py-1 rounded-full shadow-sm">
@@ -598,7 +598,7 @@
 
           <div id="polaroid-1" class="hidden polaroid-card w-full rotate-1">
             <div onclick="triggerSinglePhotoPicker(1)" class="relative w-full h-48 rounded-xl overflow-hidden bg-gradient-to-br from-purple-200 via-pink-100 to-indigo-200 flex flex-col items-center justify-center cursor-pointer group">
-              <img id="photo-img-1" src="photo2.jpg" alt="Born to succeed" class="w-full h-full object-cover" />
+              <img id="photo-img-1" src="photo2.jpg" data-base="photo2" data-try="0" onerror="tryNextPhotoExt(this)" alt="Born to succeed" class="w-full h-full object-cover" />
               <div id="photo-art-1" class="hidden flex flex-col items-center justify-center p-4 text-center">
                 <span class="text-5xl mb-2">🚀💪</span>
                 <span class="text-xs font-bold text-purple-600 bg-white/90 px-3 py-1 rounded-full shadow-sm">
@@ -627,7 +627,7 @@
 
           <div id="polaroid-2" class="hidden polaroid-card w-full -rotate-1">
             <div onclick="triggerSinglePhotoPicker(2)" class="relative w-full h-48 rounded-xl overflow-hidden bg-gradient-to-br from-amber-100 via-rose-100 to-pink-200 flex flex-col items-center justify-center cursor-pointer group">
-              <img id="photo-img-2" src="photo3.jpg" alt="Always by your side" class="w-full h-full object-cover" />
+              <img id="photo-img-2" src="photo3.jpg" data-base="photo3" data-try="0" onerror="tryNextPhotoExt(this)" alt="Always by your side" class="w-full h-full object-cover" />
               <div id="photo-art-2" class="hidden flex flex-col items-center justify-center p-4 text-center">
                 <span class="text-5xl mb-2">🌸🦋</span>
                 <span class="text-xs font-bold text-coral bg-white/90 px-3 py-1 rounded-full shadow-sm">
@@ -833,7 +833,7 @@
 
       <div class="space-y-3 text-sm sm:text-base text-ink/85 leading-relaxed mb-5">
         <p>
-          Maguuu, <strong class="text-coral">I love you the most</strong>—more than words could ever fit on a screen. Watching you chase your goals makes me so proud, and my biggest wish is to see you wildly happy and successful in everything you do.
+          My Chaiiii, <strong class="text-coral">I love you the most</strong>—more than words could ever fit on a screen. Watching you chase your goals makes me so proud, and my biggest wish is to see you wildly happy and successful in everything you do.
         </p>
         <p>
           Remember that you are mine to care for, protect, and cheer on. Whenever you need anything at all, just say the word—I have your back always and forever.
@@ -950,6 +950,25 @@
   </section>
 
   <script>
+    /* =========================================================
+       SMART IMAGE EXTENSION FALLBACK (.jpg, .jpeg, .jpg.jpeg, .JPG)
+    ========================================================== */
+    const photoExtensions = [".jpeg", ".jpg.jpeg", ".JPG", ".JPEG", ".png"];
+    function tryNextPhotoExt(imgEl) {
+      const base = imgEl.getAttribute("data-base");
+      let attempt = parseInt(imgEl.getAttribute("data-try") || "0", 10);
+      if (base && attempt < photoExtensions.length) {
+        imgEl.setAttribute("data-try", String(attempt + 1));
+        imgEl.src = base + photoExtensions[attempt];
+      } else {
+        imgEl.onerror = null;
+        imgEl.classList.add("hidden");
+        const slotIdx = imgEl.id.replace("photo-img-", "");
+        const art = document.getElementById(`photo-art-${slotIdx}`);
+        if (art) art.classList.remove("hidden");
+      }
+    }
+
     /* =========================================================
        GLOBAL STATE & LOCAL ACTIVITY LOG
     ========================================================== */
@@ -1342,6 +1361,7 @@
         const img = document.getElementById(`photo-img-${slotIdx}`);
         const art = document.getElementById(`photo-art-${slotIdx}`);
         if (img && art) {
+          img.onerror = null;
           img.src = e.target.result;
           img.classList.remove("hidden");
           art.classList.add("hidden");
