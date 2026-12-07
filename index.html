@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Little Universe For My Chaiiii ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            hand: ['Caveat', 'cursive'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            ink: '#241729',
+            muted: '#614F69',
+            coral: '#FF5E84',
+            sunset: '#FF8A65',
+            peach: '#FFE6DC',
+            lavender: '#EAE0FA',
+            blush: '#FFD6E3',
+            cream: '#FFF9F6',
+            gold: '#F59E0B',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #241729;
+      user-select: none;
+    }
+
+    /* Full-Viewport Sunset & Cotton-Candy Animated Mesh Background */
+    .mesh-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 168, 192, 0.85) 0%, transparent 46%),
+        radial-gradient(circle at 88% 15%, rgba(216, 180, 254, 0.85) 0%, transparent 48%),
+        radial-gradient(circle at 18% 86%, rgba(255, 209, 173, 0.88) 0%, transparent 50%),
+        radial-gradient(circle at 84% 84%, rgba(255, 189, 212, 0.82) 0%, transparent 48%),
+        linear-gradient(135deg, #FFF6F2 0%, #FDF0F7 50%, #F4EEFF 100%);
+      background-size: 170% 170%;
+      animation: meshFlow 15s ease-in-out infinite alternate;
+    }
+
+    @keyframes meshFlow {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 100% 45%; }
+      100% { background-position: 25% 100%; }
+    }
+
+    /* Subtle Sparkling Dot Texture */
+    .sparkle-dots {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 94, 132, 0.17) 1.5px, transparent 1.5px);
+      background-size: 30px 30px;
+    }
+
+    /* Ambient Glowing Orbs */
+    .glow-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(45px);
+      opacity: 0.58;
+      pointer-events: none;
+      z-index: 1;
+      animation: orbDrift 13s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(36px, -28px) scale(1.14); }
+    }
+
+    /* Glassmorphism Panels & Pills */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 26px 64px -16px rgba(255, 94, 132, 0.24),
+        0 10px 26px -8px rgba(36, 23, 41, 0.08),
+        inset 0 2px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 22px -6px rgba(255, 94, 132, 0.22);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .glass-pill:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 14px 28px -6px rgba(255, 94, 132, 0.34);
+    }
+
+    /* Tactile Gradient Buttons */
+    .btn-love {
+      background: linear-gradient(135deg, #FF5E84 0%, #FF8A65 100%);
+      color: #FFFFFF;
+      box-shadow:
+        0 14px 30px -6px rgba(255, 94, 132, 0.54),
+        inset 0 2px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .btn-love:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow:
+        0 20px 36px -6px rgba(255, 94, 132, 0.64),
+        inset 0 2px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-love:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.9);
+      color: #46324F;
+      border: 2px solid rgba(255, 94, 132, 0.28);
+      box-shadow: 0 10px 24px -6px rgba(36, 23, 41, 0.12);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+    }
+
+    /* Full-Screen Stage Transitions */
+    .stage-view {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4.5rem 1rem 1.75rem;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.94) translateY(22px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow-y: auto;
+    }
+
+    .stage-view.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Gift Box Animations */
+    .hero-gift {
+      animation: giftFloat 3.6s ease-in-out infinite;
+      filter: drop-shadow(0 24px 30px rgba(255, 94, 132, 0.36));
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hero-gift:hover {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-14px) rotate(2deg); }
+    }
+
+    /* Polaroid Frame Styling (Stage 3) */
+    .polaroid-card {
+      background: #FFFFFF;
+      padding: 12px 12px 16px 12px;
+      border-radius: 1.25rem;
+      box-shadow:
+        0 18px 38px -10px rgba(36, 23, 41, 0.16),
+        0 4px 12px -2px rgba(255, 94, 132, 0.15);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-6px) rotate(0deg) !important;
+      box-shadow: 0 24px 46px -10px rgba(255, 94, 132, 0.28);
+    }
+
+    /* Care Bento Cards (Stage 4) */
+    .care-bento {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 16px 36px -12px rgba(255, 94, 132, 0.2);
+      transition: all 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .care-bento:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 94, 132, 0.5);
+    }
+
+    .care-bento.flipped {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: #FF5E84;
+      box-shadow: 0 22px 44px -10px rgba(255, 94, 132, 0.32);
+    }
+
+    /* Custom Range Slider (Stage 5) */
+    input[type="range"].mood-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FF5E84 0%, #FFB74D 50%, #4ADE80 100%);
+      outline: none;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.12);
+    }
+
+    input[type="range"].mood-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 4px solid #FF5E84;
+      box-shadow: 0 6px 16px rgba(255, 94, 132, 0.45);
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    input[type="range"].mood-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+    }
+
+    /* Flying Virtual Treat Emoji */
+    @keyframes flyTreat {
+      0% { opacity: 1; transform: translateY(0) scale(0.7) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(-220px) scale(1.6) rotate(25deg); }
+    }
+
+    .flying-treat {
+      position: fixed;
+      font-size: 2.4rem;
+      pointer-events: none;
+      z-index: 50;
+      animation: flyTreat 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Morph Pop Animation */
+    @keyframes popMorph {
+      0% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(0.85) rotate(-6deg); }
+      70% { transform: scale(1.12) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .animate-morph {
+      animation: popMorph 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* VIP Wish Ticket */
+    .vip-ticket {
+      background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,241,246,0.96) 100%);
+      border: 2.5px dashed #FF5E84;
+    }
+
+    .wish-chip {
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .wish-chip.selected {
+      background: linear-gradient(135deg, #FF5E84 0%, #FF8A65 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+      transform: scale(1.03);
+      box-shadow: 0 10px 22px -6px rgba(255, 94, 132, 0.46);
+    }
+
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: scale(2.1) rotate(-14deg); }
+      75% { opacity: 1; transform: scale(0.96) rotate(-4deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-2deg); }
+    }
+
+    .stamp-slam {
+      animation: stampSlam 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body>
+  <!-- Toast Notification Pill -->
+  <div id="toast-pill" class="fixed top-16 left-1/2 -translate-x-1/2 z-40 glass-pill px-4 py-2 rounded-full text-xs font-bold text-ink opacity-0 -translate-y-2 transition-all duration-300 pointer-events-none">
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Full-Viewport Animated Background & Orbs -->
+  <div class="mesh-bg"></div>
+  <div class="sparkle-dots"></div>
+  <div class="glow-orb w-80 h-80 bg-pink-300 top-[-4rem] left-[-4rem]"></div>
+  <div class="glow-orb w-96 h-96 bg-purple-300 bottom-[-5rem] right-[-4rem]" style="animation-delay: -5s;"></div>
+  <div class="glow-orb w-72 h-72 bg-amber-200 top-[42%] left-[52%]" style="animation-delay: -9s;"></div>
+
+  <!-- Top Navigation Chrome: Back Button, 8-Stage Progress Bar & Sound Toggle -->
+  <header class="fixed top-0 left-0 right-0 z-30 px-4 sm:px-8 py-3.5 flex items-center justify-between pointer-events-none">
+    <!-- Working Back Button -->
+    <div class="w-24 sm:w-36 pointer-events-auto">
+      <button id="back-btn" onclick="prevStage()" class="hidden glass-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-ink flex items-center gap-1.5 cursor-pointer">
+        <span>←</span>
+        <span>Back</span>
+      </button>
+    </div>
+
+    <!-- 8-Stage Progress Pill -->
+    <div class="glass-pill px-3.5 sm:px-5 py-2 rounded-full flex items-center gap-2 sm:gap-3 pointer-events-auto">
+      <span id="stage-emoji" class="text-sm sm:text-base">🎁</span>
+      <div class="flex items-center gap-1 sm:gap-1.5" id="progress-dots">
+        <span class="dot w-5 h-2 rounded-full bg-coral transition-all duration-300"></span>
+        <span class="dot w-2 h-2 rounded-full bg-coral/25 transition-all duration-300"></span>
+        <span class="dot w-2 h-2 rounded-full bg-coral/25 transition-all duration-300"></span>
+        <span class="dot w-2 h-2 rounded-full bg-coral/25 transition-all duration-300"></span>
+        <span class="dot w-2 h-2 rounded-full bg-coral/25 transition-all duration-300"></span>
+        <span class="dot w-2 h-2 rounded-full bg-coral/25 transition-all duration-300"></span>
+        <span class="dot w-2 h-2 rounded-full bg-coral/25 transition-all duration-300"></span>
+        <span class="dot w-2 h-2 rounded-full bg-coral/25 transition-all duration-300"></span>
+      </div>
+      <span id="stage-counter" class="text-xs font-extrabold text-muted">1/8</span>
+    </div>
+
+    <!-- Sound Chime Toggle -->
+    <div class="w-24 sm:w-36 flex justify-end items-center gap-1.5 pointer-events-auto">
+      <button onclick="handleSecretLogTap()" title="Sparkle" class="glass-pill w-8 h-8 rounded-full text-xs flex items-center justify-center cursor-pointer opacity-75 hover:opacity-100">
+        ✨
+      </button>
+      <button onclick="toggleSound()" class="glass-pill px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold text-ink flex items-center gap-1.5 cursor-pointer">
+        <span id="sound-icon">🔊</span>
+        <span class="hidden sm:inline" id="sound-label">Chimes On</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Secret Session Log Modal (3-tap ✨ in top-right corner) -->
+  <div id="creator-log-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-2xl max-h-[85vh] rounded-[2rem] p-6 sm:p-8 flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-coral/20">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-coral">Session Activity Log</span>
+          <h3 class="font-serif text-2xl font-bold text-ink">Chaiiii's Clicks & Replies 💖</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="copyFullActivityLog()" class="btn-love px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+            📋 Copy Report
+          </button>
+          <button onclick="closeCreatorModal()" class="glass-pill w-9 h-9 rounded-full font-bold text-ink cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div id="log-summary-pills" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-4 text-center">
+        <div class="bg-white/85 rounded-2xl p-2.5 border border-coral/15">
+          <p class="text-[11px] font-bold text-muted">Latest Stage</p>
+          <p id="stat-stage" class="text-sm font-extrabold text-coral">Stage 1/8</p>
+        </div>
+        <div class="bg-white/85 rounded-2xl p-2.5 border border-coral/15">
+          <p class="text-[11px] font-bold text-muted">Energy Level</p>
+          <p id="stat-energy" class="text-sm font-extrabold text-ink">30%</p>
+        </div>
+        <div class="bg-white/85 rounded-2xl p-2.5 border border-coral/15">
+          <p class="text-[11px] font-bold text-muted">Selected Wish</p>
+          <p id="stat-wish" class="text-xs font-extrabold text-ink truncate">Success Celebration Treat 🍕</p>
+        </div>
+        <div class="bg-white/85 rounded-2xl p-2.5 border border-coral/15">
+          <p class="text-[11px] font-bold text-muted">Total Clicks</p>
+          <p id="stat-count" class="text-sm font-extrabold text-emerald-600">0</p>
+        </div>
+      </div>
+
+      <div id="log-entries-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1 text-left">
+        <p class="text-xs text-muted text-center py-8">No clicks recorded yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Swapping Chaiiii's Photos -->
+  <input type="file" id="photo-uploader" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event)" />
+
+  <!-- =========================================================
+       STAGE 1: CATCHY OPENING VIP SURPRISE BOX FOR CHAIIII
+  ========================================================== -->
+  <section id="stage-1" class="stage-view active">
+    <div class="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+      <!-- Interactive 3D-Style Kawaii Gift Box -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center">
+        <div onclick="tapHeroGift()" class="hero-gift cursor-pointer relative flex items-center justify-center">
+          <div class="absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-gradient-to-tr from-pink-300/65 via-amber-200/65 to-purple-300/65 blur-xl"></div>
+          <svg class="w-48 h-48 sm:w-60 sm:h-60 relative z-10" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="boxGrad" x1="30" y1="85" x2="190" y2="200" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF8FA3"/>
+                <stop offset="1" stop-color="#FF5C8A"/>
+              </linearGradient>
+              <linearGradient id="lidGrad" x1="25" y1="60" x2="195" y2="95" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFB3C1"/>
+                <stop offset="1" stop-color="#FF758F"/>
+              </linearGradient>
+              <linearGradient id="ribbonGrad" x1="95" y1="35" x2="125" y2="200" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFF3B0"/>
+                <stop offset="1" stop-color="#FFD166"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="110" cy="202" rx="68" ry="11" fill="#FF5E84" fill-opacity="0.22"/>
+            <rect x="42" y="88" width="136" height="106" rx="22" fill="url(#boxGrad)"/>
+            <rect x="96" y="88" width="28" height="106" fill="url(#ribbonGrad)"/>
+            <rect x="32" y="64" width="156" height="32" rx="14" fill="url(#lidGrad)"/>
+            <rect x="96" y="64" width="28" height="32" fill="url(#ribbonGrad)"/>
+            <path d="M110 64C110 64 76 26 58 44C40 62 84 68 110 64Z" fill="#FFE066"/>
+            <path d="M110 64C110 64 144 26 162 44C180 62 136 68 110 64Z" fill="#FFD166"/>
+            <circle cx="110" cy="63" r="11" fill="#FFF3B0"/>
+            <!-- Cute Kawaii Face -->
+            <circle cx="74" cy="136" r="5" fill="#241729"/>
+            <circle cx="146" cy="136" r="5" fill="#241729"/>
+            <circle cx="72" cy="134" r="1.8" fill="#FFFFFF"/>
+            <circle cx="144" cy="134" r="1.8" fill="#FFFFFF"/>
+            <ellipse cx="64" cy="145" rx="7" ry="4" fill="#FFCCD5"/>
+            <ellipse cx="156" cy="145" rx="7" ry="4" fill="#FFCCD5"/>
+            <path d="M103 142C106 147 114 147 117 142" stroke="#241729" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="22" y="52" font-size="20">👑</text>
+            <text x="176" y="48" font-size="22">💖</text>
+          </svg>
+        </div>
+        <span class="mt-2 text-xs font-bold text-coral bg-white/85 px-4 py-1 rounded-full shadow-sm">
+          Tap the box for extra sparkles ✨
+        </span>
+      </div>
+
+      <!-- Opening Headline & CTA -->
+      <div class="lg:col-span-7 text-center lg:text-left px-2">
+        <div class="inline-flex items-center gap-2 glass-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-coral mb-4">
+          <span>👑 Exclusive For My Bestie</span>
+          <span>•</span>
+          <span>8 Little Surprises</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl font-extrabold text-ink leading-[1.12] mb-4">
+          Hey My <span class="text-transparent bg-clip-text bg-gradient-to-r from-coral to-purple-600">Chaiiii</span> ✨
+        </h1>
+
+        <p class="text-lg sm:text-2xl font-semibold text-ink/90 mb-3">
+          I made a whole little universe just for you—because you're mine and I love you the most.
+        </p>
+
+        <p class="text-sm sm:text-base text-muted leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
+          Here’s a 1-minute interactive surprise to remind you how unstoppable you are, how proud I am of everything you're building, and that I’ll always have your back.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <button onclick="openVipBox()" class="btn-love px-8 py-4 rounded-full font-bold text-lg sm:text-xl flex items-center gap-3 cursor-pointer">
+            <span>Tap to Unwrap</span>
+            <span class="text-xl">🎁</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: PLAYFUL YES-ONLY QUESTION #1
+  ========================================================== -->
+  <section id="stage-2" class="stage-view">
+    <div class="w-full max-w-3xl mx-auto glass-card rounded-[2.25rem] p-7 sm:p-12 text-center relative overflow-visible">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lavender/80 text-ink text-xs sm:text-sm font-bold mb-5">
+        <span>👑 Official Bestie Rule</span>
+      </div>
+
+      <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ink leading-tight mb-4">
+        Do you know you're officially stuck with me forever & you're mine? 🥺💖
+      </h2>
+
+      <p id="dodge-status" class="text-base sm:text-lg font-bold text-coral min-h-[28px] mb-8 transition-all">
+        Try clicking the second button if you dare 😜
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-5 min-h-[120px] relative">
+        <!-- Growing Yes Button -->
+        <button id="never-btn" onclick="goToStage(3, true)" class="btn-love px-8 py-4 rounded-full font-bold text-base sm:text-lg cursor-pointer z-20 transition-transform duration-300">
+          100% Yes, always yours! 💛
+        </button>
+
+        <!-- Dodging Button -->
+        <button id="dodge-btn"
+                onmouseenter="dodgeButton()"
+                ontouchstart="dodgeButton(event)"
+                onclick="handleDodgeClick()"
+                class="btn-soft px-7 py-4 rounded-full font-bold text-base sm:text-lg cursor-pointer z-20 transition-transform duration-300">
+          Let me think about it...
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 3: INTERACTIVE PHOTO SURPRISE BOXES
+  ========================================================== -->
+  <section id="stage-3" class="stage-view">
+    <div class="w-full max-w-6xl mx-auto flex flex-col items-center">
+      <!-- Header & Optional Photo Uploader Bar -->
+      <div class="text-center mb-5 max-w-3xl">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 mb-2">
+          <span class="px-4 py-1 rounded-full bg-peach text-coral text-xs sm:text-sm font-bold">
+            📸 Chaiiii's Hall of Fame
+          </span>
+          <button onclick="triggerPhotoPicker()" class="glass-pill px-3.5 py-1 rounded-full text-xs font-bold text-ink flex items-center gap-1.5 cursor-pointer hover:text-coral">
+            <span>🖼️</span>
+            <span id="upload-btn-label">Swap Photos (Optional)</span>
+          </button>
+        </div>
+
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ink mb-1.5">
+          Tap to Unwrap Your Surprise Boxes 🎁
+        </h2>
+        <p class="text-xs sm:text-sm text-muted">
+          Pop open all three boxes to see my favorite person ✨
+        </p>
+      </div>
+
+      <!-- 3 Interactive Surprise Gift Boxes -> Polaroid Frames -->
+      <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7 mb-7">
+        <!-- Box 1 -->
+        <div class="flex flex-col items-center">
+          <div id="photo-box-0" onclick="unwrapPhotoBox(0)" class="w-full h-[270px] glass-card rounded-[2rem] p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:scale-[1.03] transition-transform group">
+            <div class="text-6xl sm:text-7xl mb-3 group-hover:scale-110 transition-transform">🎁</div>
+            <span class="px-4 py-1.5 rounded-full bg-coral text-white text-xs font-bold shadow-md">
+              Tap to Open Box #1 ✨
+            </span>
+            <p class="text-xs text-muted mt-2">Contains: Pure Magic</p>
+          </div>
+
+          <div id="polaroid-0" class="hidden polaroid-card w-full -rotate-1">
+            <div onclick="triggerSinglePhotoPicker(0)" class="relative w-full h-48 rounded-xl overflow-hidden bg-gradient-to-br from-pink-200 via-amber-100 to-rose-200 flex flex-col items-center justify-center cursor-pointer group">
+              <img id="photo-img-0" src="photo1.jpg" alt="My Chaiiii" class="w-full h-full object-cover" />
+              <div id="photo-art-0" class="hidden flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-5xl mb-2">👑✨</span>
+                <span class="text-xs font-bold text-coral bg-white/90 px-3 py-1 rounded-full shadow-sm">
+                  + Tap to add her photo
+                </span>
+              </div>
+              <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="bg-white text-ink text-xs font-bold px-3 py-1.5 rounded-full">📷 Change Photo</span>
+              </div>
+            </div>
+            <p class="font-hand text-2xl sm:text-3xl font-bold text-ink text-center mt-2.5">
+              My Chaiiii, my whole heart ✨
+            </p>
+          </div>
+        </div>
+
+        <!-- Box 2 -->
+        <div class="flex flex-col items-center">
+          <div id="photo-box-1" onclick="unwrapPhotoBox(1)" class="w-full h-[270px] glass-card rounded-[2rem] p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:scale-[1.03] transition-transform group">
+            <div class="text-6xl sm:text-7xl mb-3 group-hover:scale-110 transition-transform">👑</div>
+            <span class="px-4 py-1.5 rounded-full bg-purple-500 text-white text-xs font-bold shadow-md">
+              Tap to Open Box #2 ✨
+            </span>
+            <p class="text-xs text-muted mt-2">Contains: Future Superstar</p>
+          </div>
+
+          <div id="polaroid-1" class="hidden polaroid-card w-full rotate-1">
+            <div onclick="triggerSinglePhotoPicker(1)" class="relative w-full h-48 rounded-xl overflow-hidden bg-gradient-to-br from-purple-200 via-pink-100 to-indigo-200 flex flex-col items-center justify-center cursor-pointer group">
+              <img id="photo-img-1" src="photo2.jpg" alt="Born to succeed" class="w-full h-full object-cover" />
+              <div id="photo-art-1" class="hidden flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-5xl mb-2">🚀💪</span>
+                <span class="text-xs font-bold text-purple-600 bg-white/90 px-3 py-1 rounded-full shadow-sm">
+                  + Tap to add her photo
+                </span>
+              </div>
+              <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="bg-white text-ink text-xs font-bold px-3 py-1.5 rounded-full">📷 Change Photo</span>
+              </div>
+            </div>
+            <p class="font-hand text-2xl sm:text-3xl font-bold text-ink text-center mt-2.5">
+              Destined for big success 🚀
+            </p>
+          </div>
+        </div>
+
+        <!-- Box 3 -->
+        <div class="flex flex-col items-center">
+          <div id="photo-box-2" onclick="unwrapPhotoBox(2)" class="w-full h-[270px] glass-card rounded-[2rem] p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:scale-[1.03] transition-transform group">
+            <div class="text-6xl sm:text-7xl mb-3 group-hover:scale-110 transition-transform">💝</div>
+            <span class="px-4 py-1.5 rounded-full bg-amber-500 text-white text-xs font-bold shadow-md">
+              Tap to Open Box #3 ✨
+            </span>
+            <p class="text-xs text-muted mt-2">Contains: Bestie Forever</p>
+          </div>
+
+          <div id="polaroid-2" class="hidden polaroid-card w-full -rotate-1">
+            <div onclick="triggerSinglePhotoPicker(2)" class="relative w-full h-48 rounded-xl overflow-hidden bg-gradient-to-br from-amber-100 via-rose-100 to-pink-200 flex flex-col items-center justify-center cursor-pointer group">
+              <img id="photo-img-2" src="photo3.jpg" alt="Always by your side" class="w-full h-full object-cover" />
+              <div id="photo-art-2" class="hidden flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-5xl mb-2">🌸🦋</span>
+                <span class="text-xs font-bold text-coral bg-white/90 px-3 py-1 rounded-full shadow-sm">
+                  + Tap to add her photo
+                </span>
+              </div>
+              <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="bg-white text-ink text-xs font-bold px-3 py-1.5 rounded-full">📷 Change Photo</span>
+              </div>
+            </div>
+            <p class="font-hand text-2xl sm:text-3xl font-bold text-ink text-center mt-2.5">
+              Always cheering you on 🌸
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="continueFromPhotos()" class="btn-love px-8 py-3.5 rounded-full font-bold text-base sm:text-lg flex items-center gap-2 cursor-pointer">
+        <span>Next Surprise</span>
+        <span>→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 4: SUCCESS, SUPPORT & ALWAYS HAVING HER BACK (3-CARD BENTO)
+  ========================================================== -->
+  <section id="stage-4" class="stage-view">
+    <div class="w-full max-w-6xl mx-auto flex flex-col items-center">
+      <div class="text-center mb-6 max-w-2xl">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-peach text-coral text-xs sm:text-sm font-bold mb-2">
+          Your Personal Hype Squad 👑
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ink mb-2">
+          Three promises for your journey ahead...
+        </h2>
+        <p class="text-sm sm:text-base text-muted">
+          Tap each card to flip open what I want you to remember 👇
+        </p>
+      </div>
+
+      <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-8">
+        <!-- Card 1 -->
+        <div onclick="flipCareCard(this, 0)" class="care-bento rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between min-h-[220px]">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl sm:text-4xl">🚀🏆</span>
+            <span class="bento-tag text-xs font-bold px-3.5 py-1 rounded-full bg-peach text-coral">Tap to flip</span>
+          </div>
+          <div class="mt-4">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink mb-2">You're going to shine</h3>
+            <p class="bento-front text-sm text-muted italic">
+              What I see when I look at your ambition...
+            </p>
+            <p class="bento-back hidden text-sm sm:text-base text-ink/90 leading-relaxed">
+              I want you to achieve every single dream and reach the highest level of success. You have the talent, heart, and fire to conquer anything—and I’ll be clapping the loudest for every win.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div onclick="flipCareCard(this, 1)" class="care-bento rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between min-h-[220px]">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl sm:text-4xl">🛡️🤍</span>
+            <span class="bento-tag text-xs font-bold px-3.5 py-1 rounded-full bg-lavender text-ink">Tap to flip</span>
+          </div>
+          <div class="mt-4">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink mb-2">I have your back always</h3>
+            <p class="bento-front text-sm text-muted italic">
+              No matter what challenges come up...
+            </p>
+            <p class="bento-back hidden text-sm sm:text-base text-ink/90 leading-relaxed">
+              Whether a day feels overwhelming, stressful, or tough, you never have to face anything alone. I will always stand behind you, protect your peace, and help you figure things out.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div onclick="flipCareCard(this, 2)" class="care-bento rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between min-h-[220px]">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl sm:text-4xl">💖🔒</span>
+            <span class="bento-tag text-xs font-bold px-3.5 py-1 rounded-full bg-blush text-ink">Tap to flip</span>
+          </div>
+          <div class="mt-4">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink mb-2">You're mine, always</h3>
+            <p class="bento-front text-sm text-muted italic">
+              One unbreakable truth...
+            </p>
+            <p class="bento-back hidden text-sm sm:text-base text-ink/90 leading-relaxed">
+              Out of everyone in this world, I love you the most. You’re my favorite person, my pride, and my Chaiiii—and nothing will ever change how much I care about you.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="continueFromCare()" class="btn-love px-8 py-4 rounded-full font-bold text-base sm:text-lg flex items-center gap-2 cursor-pointer">
+        <span>Boost Your Power Meter</span>
+        <span>⚡</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 5: PLAYFUL MOOD & SUCCESS POWER METER
+  ========================================================== -->
+  <section id="stage-5" class="stage-view">
+    <div class="w-full max-w-3xl mx-auto glass-card rounded-[2.25rem] p-7 sm:p-11 text-center">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-700 text-xs sm:text-sm font-bold mb-4">
+        ⚡ Boss Lady Power Station
+      </span>
+
+      <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ink mb-3">
+        How's Chaiiii's energy today? 🔋
+      </h2>
+
+      <!-- Dynamic Mood Reaction Display -->
+      <div class="my-5 p-5 rounded-3xl bg-white/80 border border-coral/20 shadow-inner">
+        <div id="mood-emoji" class="text-5xl sm:text-6xl mb-2 transition-transform duration-300">😴</div>
+        <p id="mood-title" class="font-bold text-lg sm:text-xl text-coral mb-1">
+          Power at 30% — Needs Immediate Spoiling!
+        </p>
+        <p id="mood-note" class="text-xs sm:text-sm text-muted">
+          Slide the bar or tap the boosters below to charge up to 100%!
+        </p>
+      </div>
+
+      <!-- Interactive Slider -->
+      <div class="px-2 sm:px-6 mb-6">
+        <input id="energy-slider" type="range" min="10" max="100" value="30" oninput="updateEnergyMeter(this.value)" class="mood-slider" />
+        <div class="flex justify-between text-xs font-bold text-muted mt-2">
+          <span>😴 Tired from Hustling</span>
+          <span>🙂 Doing Great</span>
+          <span>👑 Unstoppable Queen!</span>
+        </div>
+      </div>
+
+      <!-- Virtual Care Booster Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-7">
+        <button onclick="sendCareBoost('☕', 'Hot Chaiiii Boost delivered! +25% Energy')" class="glass-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold text-ink flex items-center gap-1.5 cursor-pointer">
+          <span>☕</span> <span>Warm Chai Boost</span>
+        </button>
+        <button onclick="sendCareBoost('🍫', 'Extra Chocolate Treat sent! +25% Energy')" class="glass-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold text-ink flex items-center gap-1.5 cursor-pointer">
+          <span>🍫</span> <span>Send Chocolate</span>
+        </button>
+        <button onclick="sendCareBoost('🫂', 'Tightest Hug delivered! +30% Energy')" class="glass-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold text-ink flex items-center gap-1.5 cursor-pointer">
+          <span>🫂</span> <span>Tightest Hug</span>
+        </button>
+      </div>
+
+      <button onclick="goToStage(6, true)" class="btn-love px-8 py-3.5 rounded-full font-bold text-base sm:text-lg flex items-center gap-2 mx-auto cursor-pointer">
+        <span>Supercharged! Continue</span>
+        <span>→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 6: PLAYFUL YES-ONLY QUESTION #2
+  ========================================================== -->
+  <section id="stage-6" class="stage-view">
+    <div class="w-full max-w-3xl mx-auto glass-card rounded-[2.25rem] p-7 sm:p-12 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush/85 text-ink text-xs sm:text-sm font-bold mb-5">
+        <span>🤝 Unbreakable Pact</span>
+      </div>
+
+      <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ink leading-tight mb-4">
+        Promise you'll always lean on me whenever you need support, comfort, or someone in your corner?
+      </h2>
+
+      <p id="stage6-hint" class="text-base sm:text-lg text-muted mb-8">
+        Because I’ve got your back through every single step! ✨
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+        <button onclick="goToStage(7, true)" class="btn-love px-8 py-4 rounded-full font-bold text-base sm:text-lg cursor-pointer">
+          Yes, I promise! 🤝
+        </button>
+
+        <button id="morph-no-btn"
+                onmouseenter="transformNoToYes()"
+                onclick="handleMorphNoClick()"
+                class="btn-soft px-8 py-4 rounded-full font-bold text-base sm:text-lg cursor-pointer">
+          I'll handle it alone 🙈
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 7: HEARTFELT NOTE & DIRECT REPLY BOX
+  ========================================================== -->
+  <section id="stage-7" class="stage-view">
+    <div class="w-full max-w-3xl mx-auto glass-card rounded-[2.25rem] p-6 sm:p-10 relative">
+      <div class="flex items-center justify-between mb-3">
+        <span class="px-4 py-1.5 rounded-full bg-peach text-coral text-xs sm:text-sm font-bold">
+          💌 Straight From My Heart
+        </span>
+        <span class="text-2xl">👑</span>
+      </div>
+
+      <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ink leading-snug mb-3">
+        You're mine, I love you the most, and I'll always be right behind you.
+      </h2>
+
+      <div class="space-y-3 text-sm sm:text-base text-ink/85 leading-relaxed mb-5">
+        <p>
+          My Chaiiii, <strong class="text-coral">I love you the most</strong>—more than words could ever fit on a screen. Watching you chase your goals makes me so proud, and my biggest wish is to see you wildly happy and successful in everything you do.
+        </p>
+        <p>
+          Remember that you are mine to care for, protect, and cheer on. Whenever you need anything at all, just say the word—I have your back always and forever.
+        </p>
+      </div>
+
+      <!-- Interactive Reply Box -->
+      <div class="bg-white/85 rounded-2xl p-4 border border-coral/25 mb-5">
+        <label for="appuu-reply-input" class="block text-xs sm:text-sm font-bold text-ink mb-2">
+          Write anything back to me — your next goal, a wish, or how you're feeling 💌
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <textarea id="appuu-reply-input" rows="2" placeholder="Type anything here for me... ✨" class="flex-1 rounded-xl border border-coral/25 bg-white px-3.5 py-2.5 text-sm text-ink placeholder-muted/60 focus:outline-none focus:border-coral resize-none"></textarea>
+          <button onclick="submitAppuuNote()" class="btn-love px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap cursor-pointer">
+            Save Note 💌
+          </button>
+        </div>
+        <p id="reply-saved-badge" class="hidden text-xs font-bold text-emerald-600 mt-2">
+          ✅ Saved! Tap "Send Summary" on the next page to send it straight to my WhatsApp 💖
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-coral/15">
+        <p class="font-hand text-2xl sm:text-3xl font-bold text-coral">
+          Yours always, I love you the most 🤍
+        </p>
+        <button onclick="goToStage(8, true)" class="btn-love px-7 py-3.5 rounded-full font-bold text-sm sm:text-base flex items-center gap-2 cursor-pointer">
+          <span>Claim Your VIP Pass</span>
+          <span>🎟️</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 8: INTERACTIVE VIP WISH PASS & CLAIM TICKET
+  ========================================================== -->
+  <section id="stage-8" class="stage-view">
+    <div class="w-full max-w-4xl mx-auto vip-ticket rounded-[2.25rem] p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span class="px-4 py-1.5 rounded-full bg-coral text-white text-xs sm:text-sm font-extrabold tracking-wide uppercase shadow-sm">
+          🎟️ Chaiiii's Official VIP Pass
+        </span>
+        <span class="text-xs font-bold text-muted bg-white/90 px-3 py-1 rounded-full">
+          Valid Forever • 100% Guaranteed
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7">
+          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-ink mb-2">
+            Pick Your Wish, My Chaiiii ✨
+          </h2>
+          <p class="text-xs sm:text-sm text-muted mb-5">
+            Tap any option below, lock it in, and hit "Send Summary" so I can make it happen!
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+            <button onclick="chooseWish(this, 'Success Celebration Treat 🍕')" class="wish-chip selected text-left p-3.5 rounded-2xl bg-white border border-coral/25 text-xs sm:text-sm font-bold flex items-center gap-2.5 cursor-pointer">
+              <span class="text-xl">🍕</span> <span>Success Celebration Treat</span>
+            </button>
+            <button onclick="chooseWish(this, 'Unlimited Back-Up & Help Anytime 🛡️')" class="wish-chip text-left p-3.5 rounded-2xl bg-white border border-coral/25 text-xs sm:text-sm font-bold text-ink flex items-center gap-2.5 cursor-pointer">
+              <span class="text-xl">🛡️</span> <span>Unlimited Back-Up & Help</span>
+            </button>
+            <button onclick="chooseWish(this, 'Surprise Gift & Pampering 🎁')" class="wish-chip text-left p-3.5 rounded-2xl bg-white border border-coral/25 text-xs sm:text-sm font-bold text-ink flex items-center gap-2.5 cursor-pointer">
+              <span class="text-xl">🎁</span> <span>Surprise Gift & Pampering</span>
+            </button>
+            <button onclick="chooseWish(this, 'Anything I Say — No Questions Asked ✨')" class="wish-chip text-left p-3.5 rounded-2xl bg-white border border-coral/25 text-xs sm:text-sm font-bold text-ink flex items-center gap-2.5 cursor-pointer">
+              <span class="text-xl">✨</span> <span>Anything I Say — No Questions</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Stamp & Claim Area -->
+        <div class="lg:col-span-5 flex flex-col justify-between bg-white/85 rounded-3xl p-5 border border-coral/20 text-center">
+          <div class="mb-3">
+            <p class="text-xs uppercase tracking-wider font-bold text-muted mb-1">Selected Wish</p>
+            <p id="selected-wish-display" class="font-serif text-xl font-bold text-coral">
+              Success Celebration Treat 🍕
+            </p>
+            <p class="text-xs font-semibold text-ink/80 mt-1.5">
+              You're mine, I love you the most & I've got your back always 💖
+            </p>
+          </div>
+
+          <div id="stamp-box" class="hidden mb-3 p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-400">
+            <p class="font-bold text-emerald-700 text-sm">
+              ✅ STAMPED & APPROVED!
+            </p>
+            <p class="text-xs text-emerald-600 mt-0.5">
+              Tap "Send Summary" below to send your wish & note to me!
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <button onclick="stampWishPass()" class="btn-love w-full py-3.5 px-5 rounded-full font-bold text-sm sm:text-base cursor-pointer">
+              Lock In & Stamp Wish 🎆
+            </button>
+            <div class="flex gap-2">
+              <button onclick="shareSummaryWhatsApp()" class="glass-pill flex-1 py-2.5 px-3 rounded-full text-xs font-bold text-emerald-700 cursor-pointer">
+                💬 Send Summary
+              </button>
+              <button onclick="copyWishText()" class="glass-pill flex-1 py-2.5 px-3 rounded-full text-xs font-bold text-ink cursor-pointer">
+                📋 Copy Text
+              </button>
+              <button onclick="restartJourney()" class="glass-pill py-2.5 px-3 rounded-full text-xs font-bold text-ink cursor-pointer">
+                ↺
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* =========================================================
+       GLOBAL STATE & LOCAL ACTIVITY LOG
+    ========================================================== */
+    let currentStage = 1;
+    const totalStages = 8;
+    let soundOn = true;
+    let audioCtx = null;
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+    let liveEvents = [];
+
+    // Stage 2 Dodging Button State
+    let dodgeAttempts = 0;
+    let dodgeConverted = false;
+    const dodgeLines = [
+      "Nice try Chaiiii 🙈",
+      "Button escaped! You're already mine 😜",
+      "Error 404: Escaping bestie does not exist!",
+      "Too slow! Just tap the pink button 💖"
+    ];
+
+    // Stage 3 Photo Boxes State
+    const unwrappedBoxes = [false, false, false];
+    let targetPhotoSlot = null;
+
+    // Stage 4 Care Cards State
+    const flippedCare = [false, false, false];
+
+    // Stage 5 Energy State
+    let latestEnergy = 30;
+
+    // Stage 6 Morph State
+    let stage6Morphed = false;
+
+    // Stage 7 Reply State
+    let latestTypedReply = "";
+
+    // Stage 8 Wish State
+    let currentWish = "Success Celebration Treat 🍕";
+
+    const stageConfig = {
+      1: { emoji: "🎁", text: "1/8" },
+      2: { emoji: "👑", text: "2/8" },
+      3: { emoji: "📸", text: "3/8" },
+      4: { emoji: "🚀", text: "4/8" },
+      5: { emoji: "⚡", text: "5/8" },
+      6: { emoji: "🤝", text: "6/8" },
+      7: { emoji: "💌", text: "7/8" },
+      8: { emoji: "🎟️", text: "8/8" }
+    };
+
+    function recordActivity(action, meta = {}) {
+      const entry = {
+        action,
+        meta,
+        stage: currentStage,
+        timeLabel: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      };
+      liveEvents.push(entry);
+      renderCreatorLog();
+    }
+
+    /* =========================================================
+       SECRET SESSION LOG MODAL (3-TAP ON ✨ IN TOP RIGHT)
+    ========================================================== */
+    window.handleSecretLogTap = function() {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => {
+        secretTapCount = 0;
+      }, 1500);
+
+      if (secretTapCount >= 3) {
+        secretTapCount = 0;
+        document.getElementById("creator-log-modal").classList.remove("hidden");
+        renderCreatorLog();
+      }
+    };
+
+    window.closeCreatorModal = function() {
+      document.getElementById("creator-log-modal").classList.add("hidden");
+    };
+
+    function renderCreatorLog() {
+      const listEl = document.getElementById("log-entries-list");
+      if (!listEl) return;
+
+      document.getElementById("stat-count").textContent = liveEvents.length;
+      document.getElementById("stat-stage").textContent = `Stage ${currentStage}/8`;
+      document.getElementById("stat-energy").textContent = `${latestEnergy}%`;
+      document.getElementById("stat-wish").textContent = currentWish;
+
+      if (!liveEvents.length) {
+        listEl.innerHTML = `<p class="text-xs text-muted text-center py-8">No clicks recorded yet.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = liveEvents
+        .slice()
+        .reverse()
+        .map((ev) => {
+          const isReply = ev.meta && ev.meta.replyText;
+          return `
+            <div class="p-3 rounded-2xl ${isReply ? 'bg-pink-50 border-2 border-coral' : 'bg-white/85 border border-coral/15'}">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-extrabold text-ink">${ev.action}</span>
+                <span class="text-muted font-semibold">${ev.timeLabel || ''} • Stage ${ev.stage || 1}</span>
+              </div>
+              ${isReply ? `<p class="text-sm font-bold text-coral mt-1">💬 "${ev.meta.replyText}"</p>` : ''}
+              ${ev.meta && ev.meta.detail ? `<p class="text-xs text-muted">${ev.meta.detail}</p>` : ''}
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    window.copyFullActivityLog = function() {
+      const lines = liveEvents.map(
+        (ev) => `[${ev.timeLabel || ''}] (Stage ${ev.stage}) ${ev.action}${ev.meta?.replyText ? ' -> "' + ev.meta.replyText + '"' : ''}${ev.meta?.detail ? ' (' + ev.meta.detail + ')' : ''}`
+      );
+      const report = `Chaiiii's Interactive Summary 💖\nEnergy: ${latestEnergy}% | Wish: ${currentWish}\n\n` + lines.join("\n");
+      copyToClipboardHelper(report, "📋 Session activity report copied!");
+    };
+
+    /* =========================================================
+       WEB AUDIO API SOUND CHIMES
+    ========================================================== */
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(kind = "pop") {
+      if (!soundOn) return;
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+
+        if (kind === "pop") {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(540, now);
+          osc.frequency.exponentialRampToValueAtTime(920, now + 0.12);
+          gain.gain.setValueAtTime(0.13, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (kind === "boing") {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(620, now);
+          osc.frequency.exponentialRampToValueAtTime(320, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        } else if (kind === "chime") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + i * 0.06);
+            gain.gain.setValueAtTime(0.11, now + i * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.06);
+            osc.stop(now + i * 0.06 + 0.36);
+          });
+        }
+      } catch (e) {}
+    }
+
+    window.toggleSound = function() {
+      soundOn = !soundOn;
+      document.getElementById("sound-icon").textContent = soundOn ? "🔊" : "🔇";
+      document.getElementById("sound-label").textContent = soundOn ? "Chimes On" : "Muted";
+      if (soundOn) {
+        playSound("pop");
+        showToast("Cute chimes turned on! 🎵");
+      }
+    };
+
+    /* =========================================================
+       TOAST & CONFETTI UTILITIES
+    ========================================================== */
+    let toastTimeout = null;
+    function showToast(text) {
+      const pill = document.getElementById("toast-pill");
+      if (!pill) return;
+      document.getElementById("toast-msg").textContent = text;
+      pill.classList.remove("opacity-0", "-translate-y-2");
+      pill.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        pill.classList.remove("opacity-100", "translate-y-0");
+        pill.classList.add("opacity-0", "-translate-y-2");
+      }, 2400);
+    }
+
+    function burstConfetti(x = 0.5, y = 0.6, count = 45) {
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: count,
+          spread: 75,
+          origin: { x, y },
+          colors: ["#FF5E84", "#FFD166", "#C084FC", "#FF8A65", "#FFFFFF"]
+        });
+      }
+    }
+
+    /* =========================================================
+       STAGE NAVIGATION & TOP CHROME
+    ========================================================== */
+    function syncTopChrome() {
+      const backBtn = document.getElementById("back-btn");
+      if (currentStage > 1) {
+        backBtn.classList.remove("hidden");
+      } else {
+        backBtn.classList.add("hidden");
+      }
+
+      document.getElementById("stage-emoji").textContent = stageConfig[currentStage].emoji;
+      document.getElementById("stage-counter").textContent = stageConfig[currentStage].text;
+
+      const dots = document.querySelectorAll("#progress-dots .dot");
+      dots.forEach((dot, idx) => {
+        if (idx + 1 === currentStage) {
+          dot.className = "dot w-5 h-2 rounded-full bg-coral transition-all duration-300";
+        } else if (idx + 1 < currentStage) {
+          dot.className = "dot w-2 h-2 rounded-full bg-coral/70 transition-all duration-300";
+        } else {
+          dot.className = "dot w-2 h-2 rounded-full bg-coral/25 transition-all duration-300";
+        }
+      });
+    }
+
+    window.goToStage = function(num, celebrate = false) {
+      if (num < 1 || num > totalStages) return;
+      playSound(celebrate ? "chime" : "pop");
+
+      document.querySelectorAll(".stage-view").forEach((s) => s.classList.remove("active"));
+      currentStage = num;
+      const target = document.getElementById(`stage-${num}`);
+      if (target) target.classList.add("active");
+
+      syncTopChrome();
+      recordActivity(`Moved to Stage ${num}/8`);
+      if (celebrate) burstConfetti(0.5, 0.55, 55);
+    };
+
+    window.prevStage = function() {
+      if (currentStage > 1) {
+        recordActivity("Clicked Back Button", { detail: `From Stage ${currentStage} to ${currentStage - 1}` });
+        goToStage(currentStage - 1, false);
+      }
+    };
+
+    /* =========================================================
+       STAGE 1 INTERACTIONS
+    ========================================================== */
+    window.tapHeroGift = function() {
+      playSound("chime");
+      burstConfetti(0.35, 0.5, 45);
+      showToast("👑 Packed with extra love for my Chaiiii!");
+      recordActivity("Tapped Hero Gift Box");
+    };
+
+    window.openVipBox = function() {
+      playSound("chime");
+      burstConfetti(0.5, 0.55, 85);
+      recordActivity("Clicked 'Tap to Unwrap'");
+      goToStage(2, false);
+    };
+
+    /* =========================================================
+       STAGE 2: DODGING BUTTON + GROWING YES BUTTON
+    ========================================================== */
+    window.dodgeButton = function(e) {
+      if (dodgeConverted) return;
+      if (e && e.cancelable) e.preventDefault();
+
+      playSound("boing");
+      const dodgeBtn = document.getElementById("dodge-btn");
+      const neverBtn = document.getElementById("never-btn");
+      const status = document.getElementById("dodge-status");
+
+      if (dodgeAttempts < 4) {
+        status.textContent = dodgeLines[dodgeAttempts];
+        dodgeAttempts++;
+        recordActivity("Tried clicking 'Let me think about it...'", { detail: `Dodge attempt #${dodgeAttempts}` });
+
+        const growScale = 1 + dodgeAttempts * 0.07;
+        neverBtn.style.transform = `scale(${growScale})`;
+
+        const maxX = Math.min(180, window.innerWidth * 0.28);
+        const maxY = Math.min(100, window.innerHeight * 0.15);
+        const rx = (Math.random() * 2 - 1) * maxX;
+        const ry = (Math.random() * 2 - 1) * maxY;
+        dodgeBtn.style.transform = `translate(${rx}px, ${ry}px)`;
+      } else {
+        dodgeConverted = true;
+        dodgeBtn.style.transform = "translate(0px, 0px)";
+        neverBtn.style.transform = "scale(1)";
+        dodgeBtn.className = "btn-love px-7 py-4 rounded-full font-bold text-base sm:text-lg cursor-pointer z-20 animate-morph";
+        dodgeBtn.textContent = "Okay fine, 100% yours! 💕";
+        status.textContent = "Haha caught you! Both buttons agree ✨";
+        burstConfetti(0.5, 0.6, 50);
+        recordActivity("Converted dodging button into 'Okay fine, 100% yours! 💕'");
+      }
+    };
+
+    window.handleDodgeClick = function() {
+      if (!dodgeConverted) {
+        dodgeButton();
+      } else {
+        recordActivity("Clicked 'Okay fine, 100% yours! 💕'");
+        goToStage(3, true);
+      }
+    };
+
+    /* =========================================================
+       STAGE 3: PHOTO SURPRISE BOXES & UPLOADER
+    ========================================================== */
+    window.unwrapPhotoBox = function(idx) {
+      if (unwrappedBoxes[idx]) return;
+      unwrappedBoxes[idx] = true;
+      playSound("chime");
+
+      const box = document.getElementById(`photo-box-${idx}`);
+      const polaroid = document.getElementById(`polaroid-${idx}`);
+
+      const rect = box.getBoundingClientRect();
+      burstConfetti((rect.left + rect.width / 2) / window.innerWidth, (rect.top + rect.height / 2) / window.innerHeight, 55);
+
+      box.classList.add("hidden");
+      polaroid.classList.remove("hidden");
+      polaroid.classList.add("animate-morph");
+      recordActivity(`Unwrapped Photo Surprise Box #${idx + 1}`);
+    };
+
+    window.triggerPhotoPicker = function() {
+      targetPhotoSlot = null;
+      document.getElementById("photo-uploader").click();
+    };
+
+    window.triggerSinglePhotoPicker = function(slotIdx) {
+      targetPhotoSlot = slotIdx;
+      document.getElementById("photo-uploader").click();
+    };
+
+    window.handlePhotoUpload = function(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      playSound("chime");
+
+      if (targetPhotoSlot !== null) {
+        applyPhotoToSlot(files[0], targetPhotoSlot);
+        showToast(`📸 Photo added to Frame #${targetPhotoSlot + 1}!`);
+        recordActivity(`Added photo to Frame #${targetPhotoSlot + 1}`);
+      } else {
+        files.slice(0, 3).forEach((file, i) => {
+          applyPhotoToSlot(file, i);
+          if (!unwrappedBoxes[i]) unwrapPhotoBox(i);
+        });
+        document.getElementById("upload-btn-label").textContent = "Photos Loaded! ✨";
+        showToast(`📸 ${Math.min(files.length, 3)} photo(s) placed into the surprise boxes!`);
+        recordActivity(`Uploaded ${Math.min(files.length, 3)} photo(s) into memory boxes`);
+      }
+
+      event.target.value = "";
+    };
+
+    function applyPhotoToSlot(file, slotIdx) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById(`photo-img-${slotIdx}`);
+        const art = document.getElementById(`photo-art-${slotIdx}`);
+        if (img && art) {
+          img.src = e.target.result;
+          img.classList.remove("hidden");
+          art.classList.add("hidden");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    window.continueFromPhotos = function() {
+      const anyOpened = unwrappedBoxes.some(Boolean);
+      if (!anyOpened) {
+        showToast("Tap a surprise box first — unwrapping Box #1 for you! 🎁");
+        unwrapPhotoBox(0);
+        return;
+      }
+      goToStage(4, true);
+    };
+
+    /* =========================================================
+       STAGE 4: SUCCESS & SUPPORT CHECK-IN BENTO
+    ========================================================== */
+    const careTitles = ["You're going to shine", "I have your back always", "You're mine, always"];
+
+    window.flipCareCard = function(cardEl, idx) {
+      playSound("pop");
+      const front = cardEl.querySelector(".bento-front");
+      const back = cardEl.querySelector(".bento-back");
+      const tag = cardEl.querySelector(".bento-tag");
+
+      if (!flippedCare[idx]) {
+        flippedCare[idx] = true;
+        cardEl.classList.add("flipped");
+        front.classList.add("hidden");
+        back.classList.remove("hidden");
+        tag.textContent = "Opened 💖";
+        tag.className = "bento-tag text-xs font-bold px-3.5 py-1 rounded-full bg-coral text-white";
+
+        const r = cardEl.getBoundingClientRect();
+        burstConfetti((r.left + r.width / 2) / window.innerWidth, (r.top + r.height / 2) / window.innerHeight, 35);
+        recordActivity(`Flipped Promise Card #${idx + 1}`, { detail: careTitles[idx] });
+      }
+    };
+
+    window.continueFromCare = function() {
+      if (!flippedCare.some(Boolean)) {
+        const first = document.querySelector("#stage-4 .care-bento");
+        if (first) flipCareCard(first, 0);
+        showToast("Tap any card to read your note! 👑");
+        return;
+      }
+      goToStage(5, true);
+    };
+
+    /* =========================================================
+       STAGE 5: PLAYFUL MOOD & ENERGY METER
+    ========================================================== */
+    window.updateEnergyMeter = function(val) {
+      const v = parseInt(val, 10);
+      latestEnergy = v;
+      const emoji = document.getElementById("mood-emoji");
+      const title = document.getElementById("mood-title");
+      const note = document.getElementById("mood-note");
+
+      if (v <= 35) {
+        emoji.textContent = "😴";
+        title.textContent = `Power at ${v}% — Needs Immediate Spoiling!`;
+        note.textContent = "You've been working so hard! Tap the boosters below to recharge.";
+      } else if (v <= 70) {
+        emoji.textContent = "🙂";
+        title.textContent = `Power at ${v}% — Rising Strong!`;
+        note.textContent = "Keep going! Remember I always have your back.";
+      } else {
+        emoji.textContent = "👑";
+        title.textContent = `Power at ${v}% — Unstoppable Boss Lady Mode!`;
+        note.textContent = "Nothing can stop you now—go conquer the world ✨";
+      }
+
+      recordActivity(`Updated Energy Meter to ${v}%`, { energy: v });
+    };
+
+    window.sendCareBoost = function(icon, toastMsg) {
+      playSound("chime");
+      const slider = document.getElementById("energy-slider");
+      const nextVal = Math.min(100, parseInt(slider.value, 10) + 25);
+      slider.value = nextVal;
+      updateEnergyMeter(nextVal);
+      showToast(toastMsg);
+      recordActivity(`Tapped Booster ${icon}`, { detail: toastMsg, energy: nextVal });
+
+      for (let i = 0; i < 6; i++) {
+        const span = document.createElement("span");
+        span.className = "flying-treat";
+        span.textContent = icon;
+        span.style.left = `${20 + Math.random() * 60}vw`;
+        span.style.top = `${55 + Math.random() * 20}vh`;
+        span.style.animationDelay = `${i * 0.08}s`;
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 1600);
+      }
+
+      if (nextVal === 100) {
+        burstConfetti(0.5, 0.5, 65);
+      }
+    };
+
+    /* =========================================================
+       STAGE 6: YES-ONLY QUESTION #2 (MORPHING BUTTON)
+    ========================================================== */
+    window.transformNoToYes = function() {
+      if (stage6Morphed) return;
+      stage6Morphed = true;
+      playSound("chime");
+
+      const btn = document.getElementById("morph-no-btn");
+      const hint = document.getElementById("stage6-hint");
+
+      btn.className = "btn-love px-8 py-4 rounded-full font-bold text-base sm:text-lg cursor-pointer animate-morph";
+      btn.textContent = "100% Yes, always! ✨";
+      hint.textContent = "No handling things alone when I'm right beside you 💖";
+      burstConfetti(0.6, 0.6, 55);
+      recordActivity("Tried clicking 'I'll handle it alone' (Auto-morphed to Yes!)");
+    };
+
+    window.handleMorphNoClick = function() {
+      if (!stage6Morphed) {
+        transformNoToYes();
+      } else {
+        recordActivity("Clicked '100% Yes, always! ✨'");
+        goToStage(7, true);
+      }
+    };
+
+    /* =========================================================
+       STAGE 7: DIRECT REPLY NOTE SUBMISSION
+    ========================================================== */
+    window.submitAppuuNote = function() {
+      const input = document.getElementById("appuu-reply-input");
+      const val = (input.value || "").trim();
+      if (!val) {
+        showToast("Write a tiny message first 💌");
+        return;
+      }
+
+      latestTypedReply = val;
+      playSound("chime");
+      burstConfetti(0.5, 0.55, 60);
+      document.getElementById("reply-saved-badge").classList.remove("hidden");
+      showToast("💌 Note saved! Hit 'Send Summary' on the next page to send it!");
+      recordActivity("Chaiiii wrote a reply!", { replyText: val });
+    };
+
+    /* =========================================================
+       STAGE 8: VIP WISH PASS & CLAIM TICKET
+    ========================================================== */
+    window.chooseWish = function(btnEl, wishLabel) {
+      playSound("pop");
+      currentWish = wishLabel;
+      document.getElementById("selected-wish-display").textContent = wishLabel;
+
+      document.querySelectorAll(".wish-chip").forEach((b) => {
+        b.classList.remove("selected");
+        b.classList.add("text-ink");
+      });
+      btnEl.classList.add("selected");
+      btnEl.classList.remove("text-ink");
+      recordActivity("Selected VIP Wish", { wish: wishLabel, detail: wishLabel });
+    };
+
+    window.stampWishPass = function() {
+      playSound("chime");
+      burstConfetti(0.5, 0.5, 110);
+      const stamp = document.getElementById("stamp-box");
+      stamp.classList.remove("hidden");
+      stamp.classList.remove("stamp-slam");
+      void stamp.offsetWidth;
+      stamp.classList.add("stamp-slam");
+      showToast("🎆 Chaiiii's VIP Pass stamped & locked in!");
+      recordActivity("STAMPED & LOCKED IN VIP WISH PASS!", { wish: currentWish, detail: `Final Wish: ${currentWish}` });
+    };
+
+    function buildShareMessage() {
+      const replyLine = latestTypedReply ? `\nMy note to you: "${latestTypedReply}"` : "";
+      return `Hey Bestie! 💖 I just went through my Chaiiii surprise website!\n• Energy Level: ${latestEnergy}%\n• My Stamped VIP Wish: ${currentWish}${replyLine} ✨`;
+    }
+
+    window.shareSummaryWhatsApp = function() {
+      playSound("pop");
+      const text = encodeURIComponent(buildShareMessage());
+      recordActivity("Clicked Send Summary via WhatsApp");
+      window.open(`https://wa.me/?text=${text}`, "_blank");
+    };
+
+    function copyToClipboardHelper(text, successToast) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successToast);
+      } catch (e) {
+        showToast("📸 Screenshot your ticket & send it over!");
+      }
+      document.body.removeChild(ta);
+    }
+
+    window.copyWishText = function() {
+      playSound("pop");
+      copyToClipboardHelper(buildShareMessage(), "📋 Copied! Paste & send it to redeem your wish!");
+      recordActivity("Copied Summary Text");
+    };
+
+    window.restartJourney = function() {
+      dodgeAttempts = 0;
+      dodgeConverted = false;
+      const dodgeBtn = document.getElementById("dodge-btn");
+      const neverBtn = document.getElementById("never-btn");
+      dodgeBtn.style.transform = "translate(0px, 0px)";
+      neverBtn.style.transform = "scale(1)";
+      dodgeBtn.className = "btn-soft px-7 py-4 rounded-full font-bold text-base sm:text-lg cursor-pointer z-20 transition-transform duration-300";
+      dodgeBtn.textContent = "Let me think about it...";
+      document.getElementById("dodge-status").textContent = "Try clicking the second button if you dare 😜";
+
+      stage6Morphed = false;
+      const morphBtn = document.getElementById("morph-no-btn");
+      morphBtn.className = "btn-soft px-8 py-4 rounded-full font-bold text-base sm:text-lg cursor-pointer";
+      morphBtn.textContent = "I'll handle it alone 🙈";
+      document.getElementById("stage6-hint").textContent = "Because I’ve got your back through every single step! ✨";
+
+      recordActivity("Replayed Journey from Start");
+      goToStage(1, true);
+    };
+
+    window.addEventListener("load", () => {
+      syncTopChrome();
+      recordActivity("Opened Chaiiii Surprise Website");
+    });
+  </script>
+</body>
+</html>
